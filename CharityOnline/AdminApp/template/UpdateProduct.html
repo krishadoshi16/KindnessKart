@@ -1,0 +1,115 @@
+{% extends 'AdHeaderFooter.html' %}
+{% block content %}
+<!-- Main Content -->
+<div class="main-content">
+    <section class="section">
+        <div class="section-header">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                    <div class="section-header-breadcrumb-content">
+
+                        <div class="section-header-breadcrumb">
+                            <div class="breadcrumb-item active"><a href="#"><i class="fas fa-home"></i></a></div>
+                            <div class="breadcrumb-item"><a href="#">Update Product</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section-body">
+            <div class="row">
+                <div class="col-12 col-md-12 ">
+                    <div class="card">
+                        <form class="needs-validation" method="POST" action="/UpdateProd/{{prod.product_id}}/"
+                              enctype="multipart/form-data" novalidate>
+                            {% csrf_token %}
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label class="col-sm-12 col-form-label">Product Name</label>
+                                    <div class="col-sm-12">
+                                        <input type="text" name="name" value="{{prod.name}}" class="form-control"
+                                               required>
+                                        <div class="invalid-feedback">
+                                            Please Enter Valid Product Name
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <input type="hidden" name="donor" value="{{prod.donor}}"/>
+
+                                <div class="form-group">
+                                    <label class="col-sm-12 col-form-label">Description</label>
+                                    <div class="col-sm-12">
+                                        <input type="text" name="description" value="{{prod.description}}" class="form-control"
+                                               required>
+
+                                        <div class="invalid-feedback">
+                                            please provide description
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="col-sm-12 col-form-label">Category</label>
+                                    <div class="col-sm-12">
+                                        <select class="form-group" name="category">
+                                            {% for data in category %}
+                                            <option value="{{data.category_id}}">{{data.name}}</option>
+                                            {% endfor %}
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            Please Select Category
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="col-sm-12 col-form-label">Product Price</label>
+                                    <div class="col-sm-12">
+                                        <input type="text" name="price" value="{{prod.price}}" class="form-control"
+                                               required>
+                                        <div class="invalid-feedback">
+                                            Please Enter price
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="available" id="available"
+                                               {% if instance.available %} checked {% endif %}>
+
+                                        <label class="form-check-label" for="available">
+                                            Available
+                                        </label>
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label class="col-sm-12 col-form-label">Select Image</label>
+                                    <div class="col-sm-12">
+                                        <input type="file" class="form-control" name="image" value="{{prod.image}}">
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            {% if messages %}
+                                    {{messages}}
+                            {% endif %}
+
+
+                            <div class="card-footer text-right">
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

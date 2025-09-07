@@ -1,0 +1,115 @@
+{% extends 'Dri-HeaderFooter.html' %}
+{% load static %}
+{% block content %}
+<!-- Main Content -->
+<title>Driver- Index</title>
+<div class="#main-content ml-3 mr-3">
+    <section class="section">
+        <div class="section-header">
+            <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-6 col-sm-12">
+                    <div class="section-header-breadcrumb-content mb-5">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-6 col-sm-12">
+                    <div class="section-header-breadcrumb-content mb-5">
+                            {% if 'driver_id' in request.session %}
+                                <h1>Welcome, {{request.session.first_name}}</h1>
+                            {% endif %}
+                    </div>
+                </div>
+            </div>
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="card card-sales-widget card-bg-blue-gradient p-3">
+                    <div class="card-icon shadow-primary bg-blue">
+                        <i class="fab fa-product-hunt"></i>
+                    </div>
+                    <div class="card-wrap pull-right">
+                        <div class="card-header">
+                            <h3>{{pen}}</h3>
+                            <h4>Pending Orders</h4>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="card card-sales-widget card-bg-green-gradient p-3">
+                    <div class="card-icon shadow-primary bg-green">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="card-wrap pull-right">
+                        <div class="card-header">
+                            <h3>{{com}}</h3>
+                            <h4>Completed Orders</h4>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        {% if 'driver_id' in request.session %}
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-12 col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Pending Order Request</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Product</th>
+                                    <th>Charity</th>
+                                    <th>Quantity</th>
+                                    <th>Status</th>
+                                </tr>
+                                {% for data in penOrd %}
+                                <tr>
+                                    <td>{{data.order_id}}</td>
+                                    <td>{{data.customer.user.first_name}}</td>
+                                    <td>{{data.total_price}}</td>
+                                    <td>
+                                        {% if data.o_status == '0'  %}
+                                            Pending
+                                        {% elif data.o_status == '1' %}
+                                            Accepted
+                                        {% elif data.o_status == '2' %}
+                                            out_for_delievery
+                                        {% elif data.o_status == '3' %}
+                                            Delievered
+                                        {% else %}
+                                            Canceled
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                    {% if data.payment_status == '0'  %}
+                                        Pending
+                                    {% elif data.payment_status == '1' %}
+                                    Completed
+                                    {% else %}
+                                        Canceled
+                                    {% endif %}</td>
+                                </tr>
+                                {% endfor %}
+
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </section>
+
+</div>
+{% endblock %}
+      

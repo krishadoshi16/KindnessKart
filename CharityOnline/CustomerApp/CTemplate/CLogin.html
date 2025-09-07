@@ -1,0 +1,65 @@
+{% extends 'CHeaderFooter.html' %}
+{% block content %}
+
+    <!-- Page Header Start -->
+    <div class="container-fluid bg-secondary mb-5">
+        <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 300px">
+            <h1 class="font-weight-semi-bold text-uppercase mb-3">Login Page</h1>
+            <div class="d-inline-flex">
+                <p class="m-0"><a href="/client/cust_index/">Home</a></p>
+                <p class="m-0 px-2">-</p>
+                <p class="m-0">Login</p>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+    <div class="container-fluid  mb-5">
+        <div class="d-flex flex-column align-items-center " >
+            
+            <div class="text-center mb-4">
+                <h2 class="section-title px-5"><span class="px-2">Login To become Helping Hand</span></h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 mb-5">
+                    <!-- <div class="contact-form"> -->
+                        
+                        <form action="/client/client_login/" method="post" id="contactForm" novalidate="novalidate">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" class="form-control" name="username" id="name" placeholder="Your Username"
+                                    required="required" data-validation-required-message="Please enter username" />
+                                
+                                    
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" class="form-control" name="password" id="subject" placeholder="Enter Password"
+                                    required="required" data-validation-required-message="Please enter a subject" />
+                                    {% if messages %}
+                                    {% for data in messages %}
+                                    {% if data.tags == 'error' %}
+                                    <p class="help-block text-danger">{{data}}</p>
+                                    {% endif %}
+                                    {% endfor %}
+                                    {% endif %}
+                                    
+                                <p class="m-0"><a href="#">Forgot Password?</a></p>
+                            </div>
+                            
+                            <div class="d-flex justify-content-center">
+                                <button class="btn btn-primary py-2 px-4" type="submit" id="sendMessageButton">Login</button>
+                            </div>
+                        </form>
+                        <div class="mt-3">Don't have account? <a href="/client/client_register/">Register</a> here</div>
+                    <!-- </div> -->
+                </div>
+              
+            </div>
+
+        </div>
+    </div>
+
+{% endblock %}

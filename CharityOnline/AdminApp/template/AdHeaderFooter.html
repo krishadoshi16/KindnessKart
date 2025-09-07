@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+
+<head>
+    <meta charset="UTF-8">
+     <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+	<!-- Favicon -->
+    <link href="img/favicon.html" rel="icon">
+    <!-- General CSS Files -->
+    <link rel="stylesheet" href="{% static 'assets/css/app.min.css' %}">
+
+    <!-- Template CSS -->
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/bundles/bootstrap-social/bootstrap-social.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/bundles/flag-icon-css/css/flag-icon.min.css' %}">
+    <!-- Custom style CSS -->
+
+    <link rel='shortcut icon' type='image/x-icon' href='assets/img/favicon.png'/>
+
+</head>
+
+<body>
+<div class="loader"></div>
+<div id="app">
+    <div class="main-wrapper main-wrapper-1">
+        <div class="navbar-bg"></div>
+        <nav class="navbar navbar-expand-lg main-navbar">
+            <div class="form-inline mr-auto">
+                <ul class="navbar-nav mr-3">
+                    <li><a href="#" data-toggle="sidebar" class="nav-link nav-link-lg collapse-btn"><i
+                            class="fas fa-bars"></i></a></li>
+                    <li><a href="#" class="nav-link nav-link-lg fullscreen-btn">
+                        <i class="fas fa-expand"></i>
+                    </a>
+                    </li>
+
+                </ul>
+            </div>
+            <ul class="navbar-nav navbar-right">
+                <li class="dropdown"><a href="#" data-toggle="dropdown"
+                                        class="nav-link dropdown-toggle nav-link-lg nav-link-user">
+                    <img alt="image" src="{% static 'assets/img/users/user.jpeg' %}" class="user-img-radious-style">
+                    <span class="d-sm-none d-lg-inline-block"></span></a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        {% if 'admin_id' in request.session %}
+                        <div class="dropdown-title">Hello {{request.session.first_name}}</div>
+                        <a href="/upProfile/" class="dropdown-item has-icon">
+                            <i class="far fa-user"></i> Profile
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="/Alogout/" class="dropdown-item has-icon text-danger">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                        {% else %}
+                        <div class="dropdown-title">Hello Visitor</div>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item has-icon text-danger" href="/Alogin/" >
+                                <i class="fas fa-sign-in-alt "></i>Login</a>
+                        {% endif %}
+                    </div>
+                </li>
+            </ul>
+        </nav>
+        <div class="main-sidebar sidebar-style-2">
+            <aside id="sidebar-wrapper">
+                <div class="sidebar-brand">
+                    <a href="/AIndex/">
+                        <img alt="logo image" src="{% static 'assets/img/logo.jpg' %}" class="header-logo"/>
+                        <span class="logo-name">Online Charity</span>
+                    </a>
+                </div>
+                <ul class="sidebar-menu">
+                    <li class="dropdown active" style="display: block;">
+                        <div class="sidebar-profile">
+                            <div class="siderbar-profile-pic">
+                                <img src="{% static 'assets/img/users/user.jpeg' %}"
+                                     class="profile-img-circle box-center" alt="User Image">
+                            </div>
+                            <div class="siderbar-profile-details">
+                                <div class="siderbar-profile-name">{{request.session.first_name}}</div>
+                                <div class="siderbar-profile-position">Admin</div>
+                            </div>                          
+                            {% if 'admin_id' in request.session %}
+                            <div class="sidebar-profile-buttons">
+                                <a class="tooltips waves-effect waves-block toggled" href="/upProfile/"
+                                   data-toggle="tooltip" title="" data-original-title="Profile">
+                                    <i class="fas fa-user sidebarQuickIcon"></i>
+                                </a>
+                                <a class="tooltips waves-effect waves-block" href="/Alogout/" data-toggle="tooltip"
+                                   title="Logout" data-original-title="Logout">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                </a>
+                            </div>
+                            {% else %}
+                            <div class="sidebar-profile-buttons">
+                               
+                                <a class="tooltips waves-effect waves-block" href="/Alogin/" data-toggle="tooltip"
+                                   title="Login In" data-original-title="Login">
+                                    <i class="fas fa-sign-in-alt"></i>
+                                </a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </li>
+
+                    <li class="menu-header">Menu</li>
+
+                    <li class="dropdown">
+                        <a href="#" class="nav-link has-dropdown"><i class="fas fa-align-left"></i><span>Category</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a class="nav-link" href="/Cat/">Display Category</a></li>
+                            <li><a class="nav-link" href="/InsertCate/">Insert Category</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="nav-link has-dropdown"><i class="fab fa-product-hunt"></i><span>Products</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a class="nav-link" href="/product/">Display Products</a></li>
+
+                        </ul>
+                    </li>
+                    <li><a class="nav-link" href="/DisDrivers/"><i class="fas fa-user"></i>Drivers</a></li>
+                    <li><a class="nav-link" href="/fRequest/"><i class="fas fa-rupee-sign"></i>Fund Transfer</a></li>
+                    <li><a class="nav-link" href="/DisOrders/"><i class="fas fa-truck"></i>Orders</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="nav-link has-dropdown"><i
+                                class="fas fa-chart-line"></i><span>Reports</span></a>
+                        <ul class="dropdown-menu">
+                            <li><a class="nav-link" href="/category_report/">Category Report</a></li>
+                            <li><a class="nav-link" href="/dateReport/">Datewise Report</a></li>
+                        </ul>
+                    </li>
+
+
+                </ul>
+            </aside>
+        </div>
+
+        {% block content %}
+
+        {% endblock %}
+        <footer class="main-footer">
+            <div class="footer-left">
+                Copyright &copy; 2025
+                <div class="bullet"></div>
+                Design By <a href="#">Students</a>
+            </div>
+            <div class="footer-right">
+            </div>
+        </footer>
+    </div>
+</div>
+<!-- General JS Scripts -->
+<script src="{% static 'assets/js/app.min.js' %}"></script>
+<!-- JS Libraies -->
+<script src="{% static 'assets/bundles/echart/echarts.js' %}"></script>
+<script src="{% static 'assets/bundles/chartjs/chart.min.js' %}"></script>
+<script src="{% static 'assets/bundles/apexcharts/apexcharts.min.js' %}"></script>
+
+<!-- Page Specific JS File -->
+<script src="{% static 'assets/js/page/index.js' %}"></script>
+
+<!-- Template JS File -->
+<script src="{% static 'assets/js/scripts.js' %}"></script>
+<script src="{% static 'assets/bundles/jquery.sparkline.min.js' %}"></script>
+</body>
+</html>

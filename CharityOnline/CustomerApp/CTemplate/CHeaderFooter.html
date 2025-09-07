@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="utf-8">
+    
+    
+
+   <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+    <title>Online Charity</title>
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com/">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"> 
+
+    <!-- Font Awesome -->
+    <link href="{% static 'lib/font-awesome/5.10.0/css/all.min.css' %}" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="{% static 'lib/owlcarousel/assets/owl.carousel.min.css' %}" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+   
+    <script>
+    function load(){
+        $.ajax({
+            url:"/client/client_header_cart/",
+              success: function(data)
+                  {
+                     $("#cart").html(data);
+                  }
+        });
+        }       
+    </script>
+    
+
+    
+</head>
+
+<body onload="load()">
+    <!-- Topbar Start -->
+    <div class="container-fluid">
+        <div class="row align-items-center py-3 px-xl-5">
+            <div class="col-lg-3 d-none d-lg-block">
+                <a href="#" class="text-decoration-none">
+                    <h1 class="m-0 display-5 font-weight-semi-bold"><span class="text-primary font-weight-bold border px-3 mr-1">E</span>Shopper</h1>
+                </a>
+            </div>
+            <div class="col-lg-6 col-6 text-left">
+                <form action="/client/prodSearch/" method="get">
+                    {% csrf_token %}
+                    <div class="input-group">
+                        <input type="search" class="form-control" onfocus="this.value=''" name="prod_name" id="search1">
+                        <div class="input-group-append">
+                            <span class="input-group-text bg-transparent text-primary">
+                                <i class="fa fa-search"></i>
+                            </span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="col-lg-3 col-6 text-right">
+                
+                <a href="/client/showCart/" class="btn border">
+                    <i class="fas fa-shopping-cart text-primary"></i>
+                    <span class="badge" id="cart">{{request.session.cart.key}}</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+
+    <!-- Navbar Start -->
+    <div class="container-fluid">
+        <div class="row border-top px-xl-5">
+            
+            <div class="col-lg-12">
+                <nav class="navbar navbar-expand-lg bg-light navbar-light py-3 py-lg-0 px-0">
+                    <a href="#" class="text-decoration-none d-block d-lg-none">
+					<img src="{% static 'img/logo.png' %}" alt="Company Logo" style="width: 50px; height: 50px;">
+
+                        <h1 class="m-0 display-5 font-weight-semi-bold"><span class="text-primary font-weight-bold border px-3 mr-1">E</span>Shopper</h1>
+                    </a>
+                    <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse justify-content-between" id="navbarCollapse">
+                        <div class="navbar-nav mr-auto py-0">
+                            <a href="/client/cust_index/" class="nav-item nav-link">Home</a>
+                            <a href="/client/ProductL/" class="nav-item nav-link">Shop</a>
+                            <a href="/client/order_history/" class="nav-item nav-link">Order History</a>
+                            
+                            
+                            
+                        </div>
+                        <div class="navbar-nav ml-auto py-0">
+                            
+                            {% if 'client_id' in request.session %}
+                            <a href="/client/client_logout/" class="nav-item nav-link">Logout</a>
+                            
+                            {% else %}
+                            <a href="/client/client_login/" class="nav-item nav-link">Login</a>
+                            <a href="/client/client_register/" class="nav-item nav-link">Register</a>    
+                            {% endif %}
+                                
+                            
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+
+               {% block content %}
+
+               {% endblock %}
+               
+    <!-- Footer Start -->
+    <div class="container-fluid bg-secondary text-dark pt-3">
+      <div class="row px-xl-5 pt-5">
+          <div class="col-lg-5 col-md-12 pr-3 pr-xl-5">
+              <a href="#" class="text-decoration-none">
+                  <h1 class="mb-4 display-5 font-weight-semi-bold"><span class="font-weight-bold border border-white px-3 mr-1">E</span>Shopper</h1>
+              </a>
+              <p>Every item you purchase helps us raise essential funds that go directly to charitable organizations working to create positive change. Whether it’s contributing to education, healthcare, or social welfare, your support allows us to make a tangible impact in the lives of those who need it most.</p>
+              
+          </div>
+          <div class="col-lg-4 col-md-12">
+              <div class="row">
+                  <div class="col-md-4 mb-5">
+                      <h5 class="font-weight-bold text-dark">Quick Links</h5>
+                      <div class="d-flex flex-column justify-content-start">
+                          <a class="text-dark mb-2" href="/client/cust_index/"><i class="fa fa-angle-right mr-2"></i>Home</a>
+                          <a class="text-dark mb-2" href="/client/ProductL/"><i class="fa fa-angle-right mr-2"></i>Our Shop</a>
+                      </div>
+                  </div>
+                  
+                  
+              </div>
+          </div>
+          <div class="col-lg-3 col-md-12">
+            <p class="mb-2"><i class="fa fa-map-marker-alt text-primary"></i> Ahmedabad</p>
+              <p class="mb-2"><i class="fa fa-envelope text-primary"></i>  doshikrisha781@gmail.com 
+              </p>
+              <p class="mb-0"><i class="fa fa-phone-alt text-primary"></i> +91 9878675432</p>
+          </div>
+      </div>
+      
+  </div>
+  <!-- Footer End -->
+
+
+  <!-- Back to Top -->
+  <a href="#" class="btn btn-primary back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+
+  <!-- JavaScript Libraries -->
+  <script src="{% static 'js/jquery-3.4.1.min.js' %}"></script>
+  <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'lib/easing/easing.min.js' %}"></script>
+  <script src="{% static 'lib/owlcarousel/owl.carousel.min.js' %}"></script>
+
+ 
+
+ 
+  <script src="{% static 'js/main.js' %}"></script>
+
+</body>
+
+
+<!-- Mirrored from themewagon.github.io/eshopper/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 08 Mar 2025 05:16:17 GMT -->
+</html>

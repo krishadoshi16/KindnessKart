@@ -1,0 +1,109 @@
+{% extends 'CHeaderFooter.html' %}
+{% load static %}
+{% block content %}
+    <!-- Page Header Start -->
+    <div class="container-fluid bg-secondary mb-5">
+        <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 300px">
+            <h1 class="font-weight-semi-bold text-uppercase mb-3">Our Shop</h1>
+            <div class="d-inline-flex">
+                <p class="m-0"><a href="#">Home</a></p>
+                <p class="m-0 px-2">-</p>
+                <p class="m-0">Shop</p>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <!-- Shop Start -->
+    <div class="container-fluid pt-5">
+        <div class="row px-xl-5">
+            
+
+            <!-- Shop Product Start -->
+            <div class="col-lg-12 col-md-12">
+                <div class="row pb-3">
+                    <div class="col-12 pb-1">
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="dropdown ml-4">
+                               
+                                
+                                <select class="btn border" id="price" onchange="location.href='/client/filter-products/'+ value">
+                                    <option class="dropdown-item" value="0" >Select Price</option>
+                                    <option class="dropdown-item" value="1" >High to Low</option>
+                                    <option class="dropdown-item" value="2">Low to High</option>
+                                </select>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    
+                    {% for item in prod %}                      
+                    <div class="col-lg-4 col-md-6 col-sm-12 pb-1">
+                        <div class="card product-item border-0 mb-4">
+                            <div class="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
+                                <img class="img-fluid" src="{% static '/assets/img/products/' %}{{item.image}}" alt="No Image Found">
+                            </div>
+                            <div class="card-body border-left border-right text-center p-0 pt-4 pb-3">
+                                <h6 class="text-truncate mb-3">{{item.name}}</h6>
+                                
+                                <div class="d-flex justify-content-center">
+                                    <h6>₹ {{item.price}}</h6>
+                                </div>
+                            </div>
+                            <div class="card-footer d-flex justify-content-center  bg-light border">
+                                <a href="/client/ProdD/{{item.product_id}}" class="btn btn-sm text-dark p-0"><i class="fas fa-eye text-primary mr-1"></i>View Detail</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                    
+                    <div class="col-12 pb-1">
+                        <nav aria-label="Page navigation">
+                            {% if prod.has_other_pages %}
+                          <ul class="pagination justify-content-center mb-3">
+                            {% if prod.has_previous %}
+                            <li class="page-item">
+                              <a class="page-link" href="?page={{ prod.previous_page_number }}" aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                                <span class="sr-only">Previous</span>
+                              </a>
+                            </li>
+                            {% else %}
+                            <li class="page-item disabled"></i></li>
+                            {% endif %}
+
+                            {% for i in prod.paginator.page_range %}
+                                {% if prod.number == i %}
+                                    <li class="page-item active"><a class="page-link" href="#">{{i}}</a></li>
+                                {% else %}
+                                    <li class="page-item"><a class="page-link" href="?page={{ i }}">{{ i }}</a></li>
+                                {% endif %}
+                            {% endfor %}
+
+                            {% if prod.has_next %}
+                            <li class="page-item">
+                              <a class="page-link" href="?page={{ prod.next_page_number }}" aria-label="Next">
+                                <span aria-hidden="true">&raquo;</span>
+                                <span class="sr-only">Next</span>
+                              </a>
+                            </li>
+                            {% else %}
+                            <li class="page-item disabled"></i></li>
+                            {% endif %}
+
+
+                          </ul>
+                          {% endif %}
+                        </nav>
+                    </div>
+                    
+                </div>
+            </div>
+            <!-- Shop Product End -->
+        </div>
+    </div>
+    <!-- Shop End -->
+
+{% endblock %}

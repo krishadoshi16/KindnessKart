@@ -1,0 +1,165 @@
+{% extends 'D-HeaderFooter.html' %}
+{% load static %}
+{% block content %}
+<!-- Main Content -->
+<title>CI- Profile</title>
+<div class="#main-content ml-3 mr-3">
+    <section class="section">
+        <div class="section-header">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                    <div class="section-header-breadcrumb-content">
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="section-body">
+            <div class="row mt-sm-4 background-image-body ">
+                <div class="col-md-12 col-lg-12 box-center">
+                    <div class="row author-box">
+                        <img alt="image" src="{% static 'assets/img/users/user.jpeg' %}"
+                             class="rounded-circle author-box-picture box-center mt-4">
+                    </div>
+                    <div class="row author-box">
+                        <div class="page-inner box-center align-center">
+                            <h2><a href="#"></a></h2>
+                            <div class="page-description mb-5">
+                                <h5>Donor </h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="row mt-sm-4">
+            <div class="col-12 col-md-12 col-lg-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Personal Details</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="py-4">
+                            <p class="clearfix">
+                        <span class="float-left">
+                          First Name
+                        </span>
+                                <span class="float-right text-muted">
+                          {{cuser.first_name}}
+                        </span>
+                            </p>
+                            <p class="clearfix">
+                        <span class="float-left">
+                          Last Name
+                        </span>
+                                <span class="float-right text-muted">
+                          {{cuser.last_name}}
+                        </span>
+                            </p>
+                            <p class="clearfix">
+                        <span class="float-left">
+                          Address
+                        </span>
+                                <span class="float-right text-muted">
+                          {{cuser.address}}
+                        </span>
+                            </p>
+                            <p class="clearfix">
+                        <span class="float-left">
+                          contact
+                        </span>
+                                <span class="float-right text-muted">
+                          <a href="#">{{cuser.phone_number}}</a>
+                        </span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-12 col-lg-8">
+                <div class="card">
+                    <div class="padding-20">
+                        <ul class="nav nav-pills mb-1" id="myTab2" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" id="home-tab2" data-toggle="tab" href="#about" role="tab"
+                                   aria-selected="true">Edit Profile</a>
+                            </li>
+
+                        </ul>
+                        <div class="tab-content tab-bordered" id="myTab3Content">
+                            <div class="tab-pane fade show active" id="about" role="tabpanel"
+                                 aria-labelledby="home-tab2">
+                                <form method="post" action="/donor/Dprofile/" class="needs-validation">
+                                    {% csrf_token %}
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="form-group col-md-6 col-12">
+                                                <label>First Name</label>
+                                                <input type="text" class="form-control" name="first_name"
+                                                       value="{{cuser.first_name}}">
+                                                <div class="invalid-feedback">
+                                                    Please fill in the first name
+                                                </div>
+                                            </div>
+                                            <div class="form-group col-md-6 col-12">
+                                                <label>Last Name</label>
+                                                <input type="text" class="form-control" name="last_name"
+                                                       value="{{cuser.last_name}}">
+                                                <div class="invalid-feedback">
+                                                    Please fill in the last name
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-6 col-12">
+                                                <label>Email</label>
+                                                <input type="email" class="form-control" name="email"
+                                                       value="{{cuser.email}}">
+                                                <div class="invalid-feedback">
+                                                    Please fill in the email
+                                                </div>
+                                            </div>
+                                            <div class="form-group col-md-6 col-12">
+                                                <label>Phone</label>
+                                                <input type="tel" class="form-control" name="phone_number"
+                                                       value="{{cuser.phone_number}}">
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-6 col-12">
+                                                <label>Username</label>
+                                                <input type="text" class="form-control" name="username"
+                                                       value="{{cuser.username}}">
+                                                <div class="invalid-feedback">
+                                                    Please fill in the username
+                                                </div>
+                                            </div>
+                                            <div class="form-group col-md-6 col-12">
+                                                <label>Address</label>
+                                                <input type="text" class="form-control" name="address"
+                                                       value="{{cuser.address}}">
+                                                <div class="invalid-feedback">
+                                                    Please fill in the username
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="card-footer text-right">
+                                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

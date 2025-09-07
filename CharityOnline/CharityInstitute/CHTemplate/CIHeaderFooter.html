@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<!-- Mirrored from radixtouch.in/templates/snkthemes/grexsan/source/light/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Thu, 17 Dec 2020 03:50:51 GMT -->
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+
+    <!-- General CSS Files -->
+    <link rel="stylesheet" href="{% static 'assets/css/app.min.css' %}">
+
+    <!-- Template CSS -->
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/bundles/bootstrap-social/bootstrap-social.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/bundles/flag-icon-css/css/flag-icon.min.css' %}">
+    <!-- Custom style CSS -->
+
+    <link rel='shortcut icon' type='image/x-icon' href="{% static 'assets/img/favicon.png' %}"/>
+
+</head>
+
+<body>
+<!-- <div class="loader"></div> -->
+<div id="app">
+    <div class="main-wrapper main-wrapper-1">
+        <div class="navbar-bg"></div>
+
+        <nav class="navbar navbar-expand-lg main-navbar">
+            <div class="navbar-left">
+                <a href="/charity/CIndex/">
+                    <img alt="image" src="{% static 'assets/img/logo.jpg' %}" height="50px" class="header-logo"/>
+
+                </a>
+            </div>
+            <div class="form-inline mr-auto">
+                <ul class="navbar-nav mr-3">
+                    <li><a href="/charity/CIndex/" class="nav-link nav-link-lg ">Index</a></li>
+                    <li><a href="/charity/DisRequest/" class="nav-link nav-link-lg ">View Donation Request</a></li>
+                    <li><a href="/charity/SendRequest/" class="nav-link nav-link-lg ">Send Fund Request</a></li>
+                    <li><a href="/charity/DisFundReq/" class="nav-link nav-link-lg ">View Fund Request</a></li>
+                </ul>
+            </div>
+
+            <ul class="navbar-nav navbar-right">
+                <li class="dropdown">
+                    <a href="#" data-toggle="dropdown" class="nav-link dropdown-toggle nav-link-lg nav-link-user">
+                        <img alt="image" src="{% static 'assets/img/users/user.jpeg' %}" class="user-img-radious-style">
+                        <span class="d-sm-none d-lg-inline-block"></span></a>
+                    <div class="dropdown-menu dropdown-menu-right">
+                        {% if 'CharityUser_id' in request.session %}
+                        <div class="dropdown-title">Hello {{request.session.first_name}}</div>
+                        <a href="/charity/profile/" class="dropdown-item has-icon">
+                            <i class="far fa-user"></i> Profile
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="/charity/CharityLogout/" class="dropdown-item has-icon text-danger">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                        {% endif %}
+                    </div>
+                </li>
+            </ul>
+        </nav>
+        {% block content %}
+
+        {% endblock %}
+        <footer class="main-footer ">
+            <div class="footer-left">
+                Copyright &copy; 2025
+                <div class="bullet"></div>
+                Design By <a href="#">Students</a>
+            </div>
+
+        </footer>
+    </div>
+</div>
+<!-- General JS Scripts -->
+<script src="{% static 'assets/js/app.min.js' %}"></script>
+<!-- JS Libraies -->
+<!--<script src="{% static 'assets/bundles/echart/echarts.js' %}"></script>-->
+<script src="{% static 'assets/bundles/chartjs/chart.min.js' %}"></script>
+<script src="{% static 'assets/bundles/apexcharts/apexcharts.min.js' %}"></script>
+
+<!-- Page Specific JS File -->
+<script src="{% static 'assets/js/page/index.js' %}"></script>
+
+<!-- Template JS File -->
+<script src="{% static 'assets/js/scripts.js' %}"></script>
+<script src="{% static 'assets/bundles/jquery.sparkline.min.js' %}"></script>
+</body>
+</html>

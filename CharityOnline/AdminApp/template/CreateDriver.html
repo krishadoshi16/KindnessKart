@@ -1,0 +1,115 @@
+{% extends 'AdHeaderFooter.html' %}
+{% block content %}
+<!-- Main Content -->
+<div class="main-content">
+    <section class="section">
+        <div class="section-header">
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
+                    <div class="section-header-breadcrumb-content">
+                        <h1>Driver</h1>
+                        <div class="section-header-breadcrumb">
+                            <div class="breadcrumb-item active"><a href="#"><i class="fas fa-home"></i></a></div>
+                            <div class="breadcrumb-item"><a href="#">Add Driver</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="section-body">
+            <div class="row">
+                <div class="col-12 col-md-12 col-lg-12">
+                    <div class="card">
+                        <form class="needs-validation" method="post" action="/CreateDriver/" novalidate>
+                            {% csrf_token %}
+                            
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="form-group col-md-6 col-12">
+                                            <label>First Name</label>
+                                            <input type="text" class="form-control" name="first_name">
+                                            <div class="invalid-feedback">
+                                                Please fill in the first name
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-md-6 col-12">
+                                            <label>Last Name</label>
+                                            <input type="text" class="form-control" name="last_name">
+                                            <div class="invalid-feedback">
+                                                Please fill in the last name
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-6 col-12">
+                                            <label>Email</label>
+                                            <input type="email" class="form-control" name="email">
+                                            <div class="invalid-feedback">
+                                                Please fill in the email
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-md-6 col-12">
+                                            <label>Phone</label>
+                                            <input type="tel" class="form-control" name="phone_number">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-6 col-12">
+                                            <label>Username</label>
+                                            <input type="text" class="form-control" name="username">
+                                            <div class="invalid-feedback">
+                                                Please fill in the username
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-md-6 col-12">
+                                            <label>Password</label>
+                                            <input type="text" class="form-control" name="password">
+                                            <div class="invalid-feedback">
+                                                Please fill in the password
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-12 col-12">
+                                            <label>Address</label>
+                                            <input type="text" class="form-control" name="address">
+                                            <div class="invalid-feedback">
+                                                Please fill in the Address
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-6 col-12">
+                                            <label>License Number</label>
+                                            <input type="text" class="form-control" name="license_number">
+                                            <div class="invalid-feedback">
+                                                Please fill in the license number
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-md-6 col-12">
+                                            <label>Vehicle Details</label>
+                                            <input type="text" class="form-control" name="vehicle_details">
+                                            <div class="invalid-feedback">
+                                                Please fill in the vehicle details
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% if messages %}
+                                {% for data in messages %}
+                                {% if data.tags == 'error' %}
+                                {{data}}
+                                {% endif %}
+                                {% endfor %}
+                                {% endif %}
+                                <div class="card-footer text-right">
+                                    <button type="submit" class="btn btn-primary">Add Driver</button>
+                                </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends 'D-HeaderFooter.html' %}
+{% load static %}
+{% block content %}
+<!-- Main Content -->
+<title>Donor- Index</title>
+<div class="#main-content ml-3 mr-3">
+    <section class="section">
+        <div class="section-header">
+            <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-6 col-sm-12">
+                    <div class="section-header-breadcrumb-content mb-5">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+                <div class="col-xl-12 col-lg-12 col-md-6 col-sm-12">
+                    <div class="section-header-breadcrumb-content mb-5">
+                            {% if 'donor_id' in request.session %}
+                                <h1>Welcome, {{request.session.first_name}}</h1>
+                            {% endif %}
+                    </div>
+                </div>
+            </div>
+        <div class="row">
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="card card-sales-widget card-bg-blue-gradient p-3">
+                    <div class="card-icon shadow-primary bg-blue">
+                        <i class="fab fa-product-hunt"></i>
+                    </div>
+                    <div class="card-wrap pull-right">
+                        <div class="card-header">
+                            <h3>{{item}}</h3>
+                            <h4>Total Products</h4>
+                        </div>
+                    </div>
+                    <div class="card-chart">
+                        <div id="chart-1"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="card card-sales-widget card-bg-yellow-gradient p-3">
+                    <div class="card-icon shadow-primary bg-warning">
+                        <i class="fas fas fa-heart"></i>
+                    </div>
+                    <div class="card-wrap pull-right">
+                        <div class="card-header">
+                            <h3>{{pend}}</h3>
+                            <h4>Pending Request</h4>
+                        </div>
+                    </div>
+                    <div class="card-chart">
+                        <div id="chart-2"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="card card-sales-widget card-bg-green-gradient p-3">
+                    <div class="card-icon shadow-primary bg-green">
+                        <i class="fas fa-donate"></i>
+                    </div>
+                    <div class="card-wrap pull-right">
+                        <div class="card-header">
+                            <h3>{{Approve}}</h3>
+                            <h4>Approved requests</h4>
+                        </div>
+                    </div>
+                    <div class="card-chart">
+                        <div id="chart-4"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if 'donor_id' in request.session %}
+        <div class="row">
+            <div class="col-lg-12 col-md-12 col-12 col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Pending Donation Request</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Product</th>
+                                    <th>Charity</th>
+                                    <th>Quantity</th>
+                                    <th>Status</th>
+                                </tr>
+                                {% for data in req %}
+                                <tr>
+                                    <td>{{data.request_id}}</td>
+                                    <td>{{data.product.name}}</td>
+                                    <td>{{data.charity.account_holder_name}}</td>
+                                    <td>{{data.quantity_requested}}</td>
+                                    <td>{{data.status}}</td>
+                                </tr>
+                                {% endfor %}
+
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </section>
+
+</div>
+{% endblock %}
+      

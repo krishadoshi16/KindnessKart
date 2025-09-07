@@ -1,0 +1,9 @@
+<?php
+$no=$ POST["nl"];
+$fact=1;
+while ($no>0)
+$fact=$fact*$no;
+$no--;
+}
+echo "Factorial $fact";
+?>

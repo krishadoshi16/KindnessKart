@@ -1,0 +1,22 @@
+Internet Connection Must be ON
+1) Passwords are encrypted, so for simplicity, you can use the same value for both the username and password. Otherwise, feel free to set them as you prefer
+2) Encryption is utilized for all user functionalities except for the admin
+3) Every user must login before access any functionality except Customer.
+
+
+Email App:
+
+Emails:
+Admin-   doshikrisha781@gmail.com  u-Admin p Admin
+charity- doshimanisha14783@gmail.com  u-GiveAway p-GiveAway
+charity- darjidhruva8@gmail.com u-DonateComunity p-DonateComunity
+donor  - doshikrisha1604@gmail.com u-Donor1 p-Donor1
+donor  - doshimanisha14882@gmail.com u-Donor2 p-Donor2
+customer- hpdarji21@gmail.com u-HP p-HP
+
+Links:
+Admin: localhost:8000/AIndex
+Donor : localhost:8000/donor/
+Charity: localhost:8000/charity/CIndex/
+Client: localhost:8000/client/cust_index/
+Driver: localhost:8000/driver/
